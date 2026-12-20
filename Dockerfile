@@ -1,5 +1,5 @@
 FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS toolchain
-FROM caddy:2-builder-alpine@sha256:d6161a2c82fd58b3205048958fb6246d0c5d892beee8a47e90944610c4efd100 AS builder
+FROM caddy:2-builder-alpine@sha256:9b3b78b3c3217d80a9c3b1ed0bef225f88a08b13b6ab49d2acb9c25236ce2d8b AS builder
 
 COPY --from=toolchain /usr/local/go /opt/go
 ENV PATH="/opt/go/bin:${PATH}" GOROOT=/opt/go GOTOOLCHAIN=local
@@ -24,7 +24,7 @@ RUN go version && GOMAXPROCS=2 GOMEMLIMIT=1600MiB GOFLAGS=-p=2 xcaddy build "${C
   --replace golang.org/x/text=golang.org/x/text@v0.43.0 \
   --replace google.golang.org/grpc=google.golang.org/grpc@v1.85.0
 
-FROM caddy:2-alpine@sha256:d8542f48d34a9cf4e4c11a478865229840e87e4c96ea3f439101f31a5d35f75f
+FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
 RUN apk add --no-cache bash
 
